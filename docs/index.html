@@ -1169,12 +1169,19 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       overflow: hidden;
-      transition: transform 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      outline: none;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .projects-portfolio-grid .project-card:hover {
-      transform: translateY(-4px);
+    .projects-portfolio-grid .project-card:hover,
+    .projects-portfolio-grid .project-card:focus-visible {
+      transform: translateY(-6px);
       border-color: var(--accent-yellow);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 215, 0, 0.18);
     }
 
     .projects-portfolio-grid .project-card.hidden {
@@ -1184,30 +1191,64 @@
     .projects-portfolio-grid .project-image {
       width: 100%;
       height: 200px;
-      background: linear-gradient(90deg, var(--accent-orange) 0%, var(--accent-red) 100%);
+      position: relative;
+      background: #000000;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .projects-portfolio-grid .project-image.is-icon {
+      background: linear-gradient(90deg, var(--accent-orange) 0%, var(--accent-red) 100%);
       font-size: 48px;
       font-family: 'Material Icons';
       font-weight: normal;
       font-style: normal;
       line-height: 1;
-      color: white;
+      color: #ffffff;
       -webkit-font-smoothing: antialiased;
-      overflow: hidden;
     }
+
     .projects-portfolio-grid .project-image img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
       background: #000000;
+      transition: transform 0.35s ease;
+    }
+
+    .projects-portfolio-grid .project-card:hover .project-image img,
+    .projects-portfolio-grid .project-card:focus-visible .project-image img {
+      transform: scale(1.04);
+    }
+
+    .project-category-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(10, 10, 10, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--accent-yellow);
+      line-height: 1.3;
+      pointer-events: none;
     }
 
     .projects-portfolio-grid .project-content {
-      padding: 24px;
+      padding: 20px 24px 22px;
       background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .projects-portfolio-grid .project-content h5 {
@@ -1222,6 +1263,491 @@
       color: var(--text-muted);
       line-height: 1.6;
       text-align: justify;
+      margin-bottom: 16px;
+    }
+
+    .project-card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-view-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-yellow);
+      transition: gap 0.2s ease, opacity 0.2s ease;
+    }
+
+    .project-view-cta .material-icons {
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .projects-portfolio-grid .project-card:hover .project-view-cta .material-icons,
+    .projects-portfolio-grid .project-card:focus-visible .project-view-cta .material-icons {
+      transform: translateX(4px);
+    }
+
+    .project-card-external-hint {
+      font-size: 16px;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .projects-portfolio-grid .project-card:hover .project-card-external-hint {
+      color: var(--text);
+    }
+
+    /* Project Detail Modal */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    #project-modal [hidden] {
+      display: none !important;
+    }
+
+    .project-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .project-modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .project-modal-dialog {
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+
+    .project-modal-backdrop.open .project-modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .project-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0f0f0f;
+      flex-shrink: 0;
+    }
+
+    .project-modal-title-wrap {
+      min-width: 0;
+    }
+
+    .project-modal-category {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--accent-yellow);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-modal-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .project-modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .project-modal-close:hover,
+    .project-modal-close:focus-visible {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: var(--bg-dark);
+      outline: none;
+    }
+
+    .project-modal-body {
+      padding: 28px 32px 32px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .project-modal-summary {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 20px;
+      font-weight: 500;
+      max-width: 72ch;
+    }
+
+    .project-modal-description {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 72ch;
+      margin-bottom: 28px;
+    }
+
+    .project-modal-description:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-modal-description p {
+      margin-bottom: 14px;
+    }
+
+    .project-modal-description p:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-modal-description h4 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent-yellow);
+      margin: 20px 0 10px;
+    }
+
+    .project-modal-description ul {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+    }
+
+    .project-modal-description li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+    }
+
+    .project-modal-description li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+
+    .project-modal-description strong {
+      color: var(--text);
+    }
+
+    /* Gallery / Carousel (appears below description) */
+    .project-modal-gallery {
+      margin: 0 0 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .project-modal-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+      background: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .project-gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(10, 10, 10, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .project-gallery-nav:hover,
+    .project-gallery-nav:focus-visible {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: var(--bg-dark);
+      outline: none;
+    }
+
+    .project-gallery-nav.prev {
+      left: 12px;
+    }
+
+    .project-gallery-nav.next {
+      right: 12px;
+    }
+
+    .project-gallery-counter {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(10, 10, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .project-gallery-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .project-gallery-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 2px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+
+    .project-gallery-thumb {
+      width: 92px;
+      height: 54px;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #050505;
+      flex-shrink: 0;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .project-gallery-thumb:hover,
+    .project-gallery-thumb:focus-visible {
+      opacity: 0.92;
+      outline: none;
+    }
+
+    .project-gallery-thumb.active {
+      opacity: 1;
+      border-color: var(--accent-yellow);
+    }
+
+    .project-gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Footer metadata: Visit Project (secondary) + tags */
+    .project-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .project-modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-modal-tag {
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .project-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0f0f0f;
+      flex-shrink: 0;
+    }
+
+    .project-modal-visit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--accent-yellow);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .project-modal-visit-btn:hover,
+    .project-modal-visit-btn:focus-visible {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: var(--bg-dark);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .project-modal-visit-btn .material-icons {
+      font-size: 16px;
+    }
+
+    .project-modal-close-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      margin-left: auto;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .project-modal-close-secondary:hover,
+    .project-modal-close-secondary:focus-visible {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      outline: none;
+    }
+
+    @media (max-width: 768px) {
+      .project-modal-backdrop {
+        padding: 0;
+        align-items: stretch;
+      }
+
+      .project-modal-dialog {
+        max-width: 100%;
+        height: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+
+      .project-modal-header {
+        padding: 16px 18px;
+      }
+
+      .project-modal-body {
+        padding: 18px;
+      }
+
+      .project-modal-stage {
+        max-height: 52vh;
+      }
+
+      .project-gallery-nav {
+        width: 34px;
+        height: 34px;
+      }
+
+      .project-gallery-thumb {
+        width: 76px;
+        height: 46px;
+      }
+
+      .project-modal-meta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .project-modal-actions {
+        padding: 14px 18px;
+      }
+
+      .project-modal-visit-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .project-modal-close-secondary {
+        flex: 1;
+        justify-content: center;
+        margin-left: 0;
+      }
     }
 
     /* Footer */
@@ -1632,115 +2158,57 @@
     <section id="projects">
       <div class="container">
         <h2 class="projects-section-heading">Selected Projects</h2>
-        <div class="project-filters">
-          <button type="button" class="active" data-filter="all">All</button>
-          <button type="button" data-filter="portal">Vectorlytics</button>
-          <button type="button" data-filter="powerbi">Power BI Dashboard</button>
-          <button type="button" data-filter="presentation">Presentation</button>
-          <button type="button" data-filter="automation">Automation</button>
+        <div class="project-filters" id="project-filters" role="tablist" aria-label="Filter projects by category">
+          <!-- Populated dynamically from PROJECT_CATEGORIES -->
         </div>
-        <div class="projects-portfolio-grid">
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="Datahive.png" alt="Datahive"></div>
-            <div class="project-content">
-              <h5>Datahive</h5>
-              <p>Centralized data portal for every department; using api to fetch reports from different sources and store in Azure, building a dashboard to visualize the data.
-                Establishing a Single Source of Truth for the business.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="HRMS_Admin.png" alt="HRMS Admin Suite"></div>
-            <div class="project-content">
-              <h5>HRMS Admin Suite</h5>
-              <p>Admin HRMS portals for tracking recruitment to onboarding, Attendance, Leaves and Expenses & Reimbursement.
-                Manage your human resources, employee data, attendance tracking, and workforce analytics in one comprehensive platform.
-              </p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="asset_watch.png" alt="Asset Trackers"></div>
-            <div class="project-content">
-              <h5>Asset Trackers</h5>
-              <p>Track and manage company assets, monitor assignments, maintenance schedules, and optimize asset utilization.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="automation">
-            <div class="project-image"><img src="ops_tool.png" alt="Operations Toolkit"></div>
-            <div class="project-content">
-              <h5>Operations Toolkit</h5>
-              <p>Access comprehensive organisational tools, financial operations, and business management utilities in one integrated platform.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="project_hub.png" alt="Project Trackers"></div>
-            <div class="project-content">
-              <h5>Project Trackers</h5>
-              <p>Track, Manage or Review company projects/tasks, monitor progress, brand/company wise project tracking, and team task management, 
-                subscription and credential tracking in one comprehensive platform.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="HRMS.png" alt="HRMS Employee Portal"></div>
-            <div class="project-content">
-              <h5>HRMS Employee Portal</h5>
-              <p>Track your attendance, leave requests, and personal information in one centralized location. 
-                Manage your work-life balance and stay connected with your team.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="Demand_planner.png" alt="Demand Planner Workflow"></div>
-            <div class="project-content">
-              <h5>Demand Planner Workflow</h5>
-              <p>Built a hierarchy-based approval system for demand planning, ensuring data validation before ingestion into each level systems.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="query_hub.png" alt="Query Trackers"></div>
-            <div class="project-content">
-              <h5>Query Trackers</h5>
-              <p>Track and manage company queries, monitor progress, brand/company wise query tracking, and team query management, Know your query source and status.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image"><img src="beacon_iq.svg" alt="BeaconIQ"></div>
-            <div class="project-content">
-              <h5>BeaconIQ</h5>
-              <p>BeaconIQ is a Client specific tailored made dashboard for business data tracking different SKU, 
-                Category and types powered by ai chatbot to provide insights and recommendations.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="portal">
-            <div class="project-image">description</div>
-            <div class="project-content">
-              <h5>VectorAi</h5>
-              <p>VectorAi is a dashboard to show client business data for different Geography and Channels, 
-                track PnL, Inventory, Sales, Marketing, and Customer data in one comprehensive platform.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="presentation">
-            <div class="project-image">slideshow</div>
-            <div class="project-content">
-              <h5>Monthly Board Decks</h5>
-              <p>Monthly board decks and executive reports translating operational metrics into growth plans.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="presentation">
-            <div class="project-image">bolt</div>
-            <div class="project-content">
-              <h5>Customer Trend Analysis</h5>
-              <p>Analyze customer buying patterns, returns analysis, and customer data to identify trends and improve business strategies.</p>
-            </div>
-          </div>
-          <div class="project-card" data-category="powerbi">
-            <div class="project-image">offline_bolt</div>
-            <div class="project-content">
-              <h5>Inventory Management</h5>
-              <p>Inventory Management is a dashboard to track inventory levels, aging, and sku velocity, instock rates for each SKU, Category and types.</p>
-            </div>
-          </div>
+        <div class="projects-portfolio-grid" id="projects-grid">
+          <!-- Populated dynamically from PROJECTS data array -->
         </div>
       </div>
     </section>
+
+    <!-- Project Detail Modal -->
+    <div class="project-modal-backdrop" id="project-modal" aria-hidden="true">
+      <div class="project-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+        <div class="project-modal-header">
+          <div class="project-modal-title-wrap">
+            <span class="project-modal-category" id="project-modal-category"></span>
+            <h3 class="project-modal-title" id="project-modal-title"></h3>
+          </div>
+          <button type="button" class="project-modal-close" id="project-modal-close" aria-label="Close project details">
+            <span class="material-icons" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="project-modal-body" id="project-modal-body">
+          <p class="project-modal-summary" id="project-modal-summary"></p>
+          <div class="project-modal-description" id="project-modal-description"></div>
+          <div class="project-modal-gallery" id="project-modal-gallery" hidden>
+            <div class="project-modal-stage">
+              <button type="button" class="project-gallery-nav prev" id="project-gallery-prev" aria-label="Previous image" hidden>
+                <span class="material-icons" aria-hidden="true">chevron_left</span>
+              </button>
+              <img id="project-modal-main-img" src="" alt="" />
+              <button type="button" class="project-gallery-nav next" id="project-gallery-next" aria-label="Next image" hidden>
+                <span class="material-icons" aria-hidden="true">chevron_right</span>
+              </button>
+              <span class="project-gallery-counter" id="project-gallery-counter" hidden></span>
+            </div>
+            <p class="project-gallery-caption" id="project-gallery-caption"></p>
+            <div class="project-gallery-thumbs" id="project-gallery-thumbs" hidden></div>
+          </div>
+          <div class="project-modal-meta" id="project-modal-meta" hidden>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="project-modal-visit-btn" id="project-modal-visit" hidden>
+              Visit Project
+              <span class="material-icons" aria-hidden="true">open_in_new</span>
+            </a>
+            <div class="project-modal-tags" id="project-modal-tags" hidden></div>
+          </div>
+        </div>
+        <div class="project-modal-actions">
+          <button type="button" class="project-modal-close-secondary" id="project-modal-close-btn">Close</button>
+        </div>
+      </div>
+    </div>
 
     <!-- About Me Section (combined) -->
     <section id="personal-info">
@@ -1956,26 +2424,678 @@
       });
     })();
 
-    // Projects filter by category
+    // Data-driven Projects section: filter tabs, clickable cards, and detail modal with gallery
     (function() {
-      var filters = document.querySelectorAll('.project-filters button');
-      var cards = document.querySelectorAll('#projects .project-card');
-      if (!filters.length || !cards.length) return;
-      filters.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var filter = this.getAttribute('data-filter');
-          filters.forEach(function(b) { b.classList.remove('active'); });
-          this.classList.add('active');
-          cards.forEach(function(card) {
-            var cat = card.getAttribute('data-category');
-            if (filter === 'all' || cat === filter) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
+      var PROJECT_CATEGORIES = [
+        'All',
+        'Portal Developed',
+        'Power BI Dashboard',
+        'Presentation',
+        'Automation'
+      ];
+
+      var PROJECTS = [
+        {
+          id: 'nexaverse',
+          title: 'NexaVerse',
+          category: 'Portal Developed',
+          logo: 'assets/images/nexaverse/nexaverse-logo.png',
+          summary: 'NexaVerse is a personal entertainment tracker that helps you manage your entertainment "universe" in one place and see progress through unified dashboards and analytics.',
+          description: [
+            'NexaVerse centralizes your anime, shows, games, and web bookmarks instead of spreading them across separate notes and spreadsheets.'
+          ],
+          features: [
+            { label: 'Collections', text: 'track what you are watching or playing, what you completed, and what is on hold.' },
+            { label: 'Insights', text: 'charts and trends derived from your entries.' },
+            { label: 'Gamified progression', text: 'XP, levels, badges, goals, and a downloadable "wrap image".' },
+            { label: 'Reporting tools', text: 'Excel/CSV-based export and import workflows.' },
+            { label: 'Genshin Impact tracking', text: 'element-based insights and roster stats.' }
+          ],
+          closingNote: 'The goal is to make it easy to track consistently and share polished summaries, especially for Pro users.',
+          images: [
+            {
+              src: 'assets/images/nexaverse/01-dashboard-overview.png',
+              alt: 'NexaVerse main dashboard overview showing total entries, active tracking stats, and collections'
+            },
+            {
+              src: 'assets/images/nexaverse/02-anime-insights.png',
+              alt: 'NexaVerse Anime Insights view with status distribution, recent activity, and anime type charts'
+            },
+            {
+              src: 'assets/images/nexaverse/03-games-insights.png',
+              alt: 'NexaVerse Games Insights dashboard showing backlog size, status KPIs, and platform distribution'
+            },
+            {
+              src: 'assets/images/nexaverse/04-games-collection.png',
+              alt: 'NexaVerse Games Collection grid with platform tags, completion statuses, and search filters'
+            },
+            {
+              src: 'assets/images/nexaverse/05-genshin-insights.png',
+              alt: 'NexaVerse Genshin Insights dashboard with element counts, weapon distribution, and roster stats'
+            },
+            {
+              src: 'assets/images/nexaverse/06-genshin-characters.png',
+              alt: 'NexaVerse Genshin Impact Character Collection grid with element filters and character levels'
+            },
+            {
+              src: 'assets/images/nexaverse/07-website-bookmarks.png',
+              alt: 'NexaVerse Website Bookmarks organizer with category filters, collections, and quick-visit links'
+            },
+            {
+              src: 'assets/images/nexaverse/08-achievements-xp.png',
+              alt: 'NexaVerse Achievements and XP analytics showing level progression, streaks, goals, and badges'
+            },
+            {
+              src: 'assets/images/nexaverse/09-reports-import-export.png',
+              alt: 'NexaVerse Reports workflow for filtered Excel downloads and bulk Excel/CSV imports'
+            },
+            {
+              src: 'assets/images/nexaverse/10-profile-settings.png',
+              alt: 'NexaVerse Profile Settings with account details, notification preferences, and plan options'
+            }
+          ],
+          url: 'https://nexaverse.shreejiva.com',
+          tags: ['Portal', 'Analytics', 'Gamification', 'Dashboard', 'Excel/CSV']
+        },
+        {
+          id: 'datahive',
+          title: 'Datahive',
+          category: 'Portal Developed',
+          summary: 'Centralized data portal for every department; using api to fetch reports from different sources and store in Azure, building a dashboard to visualize the data. Establishing a Single Source of Truth for the business.',
+          description: 'Centralized data portal for every department; using APIs to fetch reports from different sources and store them in Azure, building a dashboard to visualize the data and establishing a Single Source of Truth for the business.',
+          images: [
+            { src: 'Datahive.png', alt: 'Datahive centralized data portal graphic' }
+          ],
+          url: '',
+          tags: ['Portal', 'Azure', 'API Integration', 'Analytics']
+        },
+        {
+          id: 'hrms-admin-suite',
+          title: 'HRMS Admin Suite',
+          category: 'Portal Developed',
+          logo: 'HRMS_Admin.png',
+          summary: 'Admin HRMS portals for tracking recruitment to onboarding, Attendance, Leaves and Expenses & Reimbursement. Manage your human resources, employee data, attendance tracking, and workforce analytics in one comprehensive platform.',
+          description: [
+            'HRMS Portal is a centralized workforce and operations management platform designed to simplify employee administration, attendance monitoring, approvals, and organizational workflows from a single dashboard — replacing spreadsheets and manual processes.',
+            'Role-based access keeps operations secure: Super Admins control permissions, company settings, and platform-wide configurations; HRMS Admins manage employees, attendance, leave approvals, holidays, shifts, reports, and announcements; and Employees access their own records and submit requests through the connected Employee Portal.'
+          ],
+          features: [
+            { label: 'Dashboard', text: 'Day-start overview combining portal web check-ins and biometric data: today\'s present/absent/on-leave summary, headcount trends, birthdays and work anniversaries, recent check-ins, and compliance reminders.' },
+            { label: 'Employee Directory', text: 'Searchable master directory linked to login and main DB, with employee profiles and bulk Excel upload as the single source of truth for attendance and leave.' },
+            { label: 'Attendance & Leave Overview', text: 'Daily staff attendance filtered by department, showing portal vs biometric machine sources (with +6 min biometric drift alignment) and exportable machine attendance reports.' },
+            { label: 'Attendance Approvals', text: 'HR actions on Employee Portal requests for Regularization, On-Duty, and Time-Off with rejection reasons and pending/approved/rejected counts. Machine attendance (machine_attendance_reports) is updated to Present only when HR approves regularization.' },
+            { label: 'Leave Management', text: 'Includes Leave Manage, Leave Balance, and yearly/monthly Leaves & WFH Details tracker (L, WFH, HD, SL, HDWFH) with tenure-based policies (CL, SL, EL, WFH, Comp-off, LOP) and manual edits logged to leave_balance_history.' },
+            { label: 'Warehouse Workforce', text: 'Dedicated employee directory and attendance/leave workflows tailored specifically for warehouse staff.' },
+            { label: 'Recruitment & Onboarding', text: 'End-to-end hiring pipeline featuring HR Analytics, candidate sourcing and screening, scheduled interviews, bulk candidate upload, and new-joiner onboarding flows.' },
+            { label: 'Payroll (when enabled)', text: 'Monthly payroll preview and calculation, per-employee month overview, attendance-based adjustments, and company payroll settings synced to Employee Portal payslip previews.' },
+            { label: 'Expenses & Reimbursement', text: 'Overview dashboard, expenses and advances tracking, multi-stage approval management (Manager, HR, and Finance queues), claims, and expense policies.' },
+            { label: 'Reports, Org Chart & Settings', text: 'Standard company-level HR reports (PDF/Excel export, email send, scheduling), interactive organization hierarchy management, and tenure-based leave/HRMS company policy settings.' }
+          ],
+          closingNote: 'Automated weekday reminder emails can notify active employees with check-in reminders around 9:00 AM and check-out reminders around 5:30 PM.',
+          images: [
+            {
+              src: 'assets/images/hrms-admin-suite/01-dashboard.png',
+              alt: 'HRMS Admin Portal Dashboard displaying employee totals, present/absent/WFH cards, monthly headcount trend, upcoming leaves, and compliance reminders'
+            },
+            {
+              src: 'assets/images/hrms-admin-suite/02-hr-analytics.png',
+              alt: 'HR Analytics view tracking active jobs, applications, shortlisted candidates, scheduled interviews, offers sent, hires, and hiring velocity KPIs'
+            },
+            {
+              src: 'assets/images/hrms-admin-suite/03-recruitment-pipeline.png',
+              alt: 'Recruitment pipeline screen with sourcing and screening tabs, candidate counts, filters, template download, add candidate, and interview scheduling'
+            },
+            {
+              src: 'assets/images/hrms-admin-suite/04-expense-overview.png',
+              alt: 'Expense and Reimbursement Overview showing claims KPIs, expense category breakdown pie chart, and monthly claims vs settlements trend'
+            },
+            {
+              src: 'assets/images/hrms-admin-suite/05-expenses-advances.png',
+              alt: 'Expenses and Advances management table with search, status filtering, export, and add expense action'
+            },
+            {
+              src: 'assets/images/hrms-admin-suite/06-approval-management.png',
+              alt: 'Approval Management screen displaying Manager, HR, and Finance approval queues with policy limit alerts and approve/reject actions'
+            },
+            {
+              src: 'assets/images/hrms-admin-suite/07-standard-reports.png',
+              alt: 'Standard Reports hub featuring birthday, directory, ID card, department, insurance, attendance, tenure, and interview reports with PDF, Excel, send, and configure options'
+            }
+          ],
+          url: '',
+          tags: ['HRMS', 'Admin Portal', 'Workforce Analytics', 'Recruitment', 'Expenses', 'Payroll', 'Reports']
+        },
+        {
+          id: 'asset-trackers',
+          title: 'Asset Trackers',
+          category: 'Portal Developed',
+          logo: 'asset_watch.png',
+          summary: 'Track and manage company assets, monitor assignments, maintenance schedules, and optimize asset utilization.',
+          description: [
+            'Assets Tracker is a digital asset management platform that helps organizations monitor, assign, maintain, and track company assets throughout their lifecycle — working like a smart inventory manager that always knows where company assets are, who is using them, and what condition they are in.',
+            'Teams can record serial numbers, purchase details, condition, and warranty status; assign assets to employees or departments in real time; mark items as returned, repaired, or retired; and generate reports for assignments, damaged assets, pending returns, and inventory summaries.',
+            'Company-scoped routing (/asset-tracker/[companyId]/dashboard) keeps each entity (such as Thrive or Ecosoul) cleanly isolated under three main sections: Dashboard, Asset List, and Settings.'
+          ],
+          features: [
+            { label: 'Dashboard', text: 'Total, assigned, available, and maintenance/broken counts; category breakdown (e.g. Computer Assets, External Equipment, Furniture); warranty expiry calendar; recent assignment/status activity; quick actions; and links that jump directly into filtered Asset List views.' },
+            { label: 'Asset List & Detail', text: 'Search and filter assets by tag ID, model, brand, assignee, department, status, or category; add new assets via a two-step form; edit existing records; and open asset detail modals with full specifications, warranty info, current assignee, and audit-ready change history.' },
+            { label: 'Assignment & Status Tracking', text: 'Track lifecycle statuses including assigned, available, maintenance, and broken — recording assignment and status transitions automatically for clear audits.' },
+            { label: 'Bulk Upload & Reporting', text: 'Download an Excel/CSV template to bulk import and upsert assets for initial stock or large purchases, and export filtered reports anytime.' },
+            { label: 'Settings (Master Data)', text: 'Centralized management for Categories with short codes (e.g. LAP, MON, CHA), Locations (offices and sites), and Employees available in assignment dropdowns.' }
+          ],
+          images: [
+            {
+              src: 'assets/images/asset-tracker/01-dashboard.png',
+              alt: 'Assets Console Dashboard showing total, assigned, available, and broken asset counts, category breakdown, warranty calendar, recent activities, and quick actions'
+            },
+            {
+              src: 'assets/images/asset-tracker/02-asset-list.png',
+              alt: 'Asset List view with search, status/category/department filters, serial numbers, export report, bulk Excel upload, and add asset actions'
+            },
+            {
+              src: 'assets/images/asset-tracker/03-add-asset-form.png',
+              alt: 'Two-step Add New Asset form capturing category, sub-category, location, status, and employee assignment'
+            },
+            {
+              src: 'assets/images/asset-tracker/04-asset-details.png',
+              alt: 'Asset Details view displaying asset tag ID, assignee, location, hardware specifications, serial number, and warranty information'
+            }
+          ],
+          url: '',
+          tags: ['Asset Management', 'Portal', 'Inventory', 'Bulk Excel/CSV', 'Warranty Tracking', 'Multi-Company']
+        },
+        {
+          id: 'operations-toolkit',
+          title: 'Operations Toolkit',
+          category: 'Automation',
+          summary: 'Access comprehensive organisational tools, financial operations, and business management utilities in one integrated platform.',
+          description: 'Access comprehensive organisational tools, financial operations, and business management utilities in one integrated platform built to streamline recurring workflows.',
+          images: [
+            { src: 'ops_tool.png', alt: 'Operations Toolkit graphic' }
+          ],
+          url: '',
+          tags: ['Automation', 'Operations', 'Finance Tools']
+        },
+        {
+          id: 'project-trackers',
+          title: 'Project Trackers',
+          category: 'Portal Developed',
+          summary: 'Track, Manage or Review company projects/tasks, monitor progress, brand/company wise project tracking, and team task management, subscription and credential tracking in one comprehensive platform.',
+          description: 'Track, manage, or review company projects and tasks, monitor progress, handle brand- and company-wise project tracking, team task management, and subscription and credential tracking in one comprehensive platform.',
+          images: [
+            { src: 'project_hub.png', alt: 'Project Trackers portal graphic' }
+          ],
+          url: '',
+          tags: ['Project Management', 'Task Tracking', 'Portal']
+        },
+        {
+          id: 'hrms-employee-portal',
+          title: 'HRMS Employee Portal',
+          category: 'Portal Developed',
+          logo: 'HRMS.png',
+          summary: 'Track your attendance, leave requests, and personal information in one centralized location. Manage your work-life balance and stay connected with your team.',
+          description: [
+            'Employee Portal is a personal HR self-service app for logged-in employees to view HR information and perform day-to-day actions — punch attendance, apply for leave, regularization, or on-duty requests, and check balances, payslips, holidays, and team structure in one place.',
+            'Profile edits stay intentionally scoped to fields enabled by HR on the backend, ensuring clean governance across the organization.'
+          ],
+          features: [
+            { label: 'Home Dashboard', text: 'Profile strip (name, employee ID, designation, department), today\'s attendance status and logged hours, manual web punch in/out (when enabled), upcoming holidays and events, company notifications, and tabs for activities, feeds, and profile.' },
+            { label: 'Attendance & Biometric Sync', text: 'Displays daily/weekly portal punches (employee_checkins) alongside biometric machine data (machine_attendance_reports) using the same +6 min drift alignment as HRMS Admin so employees can verify recorded times.' },
+            { label: 'Regularization Workflow', text: 'Submit missing/incorrect punch requests with date and time window (in/out). Enforces one active regularization (pending or approved) per employee per date — duplicates return HTTP 400 until rejected. Machine attendance updates to Present only after HR approves in HRMS.' },
+            { label: 'On-Duty & Leave / Time-Off', text: 'Apply on-duty requests (date, location, notes) and leaves (Casual, Sick, Earned, WFH, Comp-off, LOP) with live balance visibility and status tracking. Prevents overlapping active requests of the same leaveType across YYYY-MM-DD date ranges.' },
+            { label: 'Manager Approvals', text: 'Department managers mapped in Admin Portal can review and approve/reject team attendance requests for their departments directly from the attendance page (with final HR approval updating machine punches where configured).' },
+            { label: 'My Organisation, Reports & Payslip', text: 'Browse department/team structure and org contacts, download personalized Attendance, Leave/Request, and Expense summaries (CSV/PDF/XLSX depending on config), and access own payslip previews plus centralized request tracking (/employee-portal/requests).' }
+          ],
+          images: [
+            {
+              src: 'assets/images/hrms-employee-portal/01-home-dashboard.png',
+              alt: 'Employee Portal Home dashboard showing logged hours, Check in button, pending requests snapshot, available leaves, wellbeing & focus, and kudos'
+            },
+            {
+              src: 'assets/images/hrms-employee-portal/02-attendance-requests.png',
+              alt: 'Attendance center displaying Attendance pulse alongside forms for regularization, on-duty requests, and time-off'
+            },
+            {
+              src: 'assets/images/hrms-employee-portal/03-attendance-history.png',
+              alt: 'Shift schedule overview and Previous Attendance History table listing daily status, hours, and period'
+            },
+            {
+              src: 'assets/images/hrms-employee-portal/04-leave-requests.png',
+              alt: 'Requests page with leave request form, leave balance breakdown by type, Comp Off credit request, and Expense/Support tabs'
+            },
+            {
+              src: 'assets/images/hrms-employee-portal/05-my-organisation.png',
+              alt: 'My Organisation view displaying department snapshot and expandable company hierarchy chart'
+            },
+            {
+              src: 'assets/images/hrms-employee-portal/06-my-reports.png',
+              alt: 'Reports page for downloading personalized Attendance history, Expense submissions, and Leave & request logs in CSV, PDF, or XLSX'
+            }
+          ],
+          url: '',
+          tags: ['HRMS', 'Self-Service Portal', 'Attendance', 'Leave Management', 'Biometric Sync', 'Reports']
+        },
+        {
+          id: 'demand-planner-workflow',
+          title: 'Demand Planner Workflow',
+          category: 'Portal Developed',
+          summary: 'Built a hierarchy-based approval system for demand planning, ensuring data validation before ingestion into each level systems.',
+          description: 'Built a hierarchy-based approval system for demand planning, ensuring data validation before ingestion into each level of downstream systems.',
+          images: [
+            { src: 'Demand_planner.png', alt: 'Demand Planner Workflow graphic' }
+          ],
+          url: '',
+          tags: ['Workflow', 'Demand Planning', 'Data Validation']
+        },
+        {
+          id: 'query-trackers',
+          title: 'Query Trackers',
+          category: 'Portal Developed',
+          summary: 'Track and manage company queries, monitor progress, brand/company wise query tracking, and team query management, Know your query source and status.',
+          description: 'Track and manage company queries, monitor progress, handle brand- and company-wise query tracking, and streamline team query management with clear visibility into source and status.',
+          images: [
+            { src: 'query_hub.png', alt: 'Query Trackers portal graphic' }
+          ],
+          url: '',
+          tags: ['Query Management', 'Tracking', 'Portal']
+        },
+        {
+          id: 'beaconiq',
+          title: 'BeaconIQ',
+          category: 'Portal Developed',
+          summary: 'BeaconIQ is a Client specific tailored made dashboard for business data tracking different SKU, Category and types powered by ai chatbot to provide insights and recommendations.',
+          description: 'BeaconIQ is a client-specific, tailor-made dashboard for business data tracking different SKUs, categories, and product types, powered by an AI chatbot to provide actionable insights and recommendations.',
+          images: [
+            { src: 'beacon_iq.svg', alt: 'BeaconIQ dashboard logo' }
+          ],
+          url: '',
+          tags: ['Dashboard', 'AI Chatbot', 'Retail Analytics']
+        },
+        {
+          id: 'vectorai',
+          title: 'VectorAi',
+          category: 'Portal Developed',
+          summary: 'VectorAi is a dashboard to show client business data for different Geography and Channels, track PnL, Inventory, Sales, Marketing, and Customer data in one comprehensive platform.',
+          description: 'VectorAi is a dashboard to show client business data across geographies and channels, tracking PnL, inventory, sales, marketing, and customer data in one comprehensive platform.',
+          icon: 'description',
+          images: [],
+          url: '',
+          tags: ['Dashboard', 'PnL', 'Multi-Channel Analytics']
+        },
+        {
+          id: 'monthly-board-decks',
+          title: 'Monthly Board Decks',
+          category: 'Presentation',
+          summary: 'Monthly board decks and executive reports translating operational metrics into growth plans.',
+          description: 'Monthly board decks and executive reports translating operational metrics into actionable growth plans for leadership decision-making.',
+          icon: 'slideshow',
+          images: [],
+          url: '',
+          tags: ['Executive Reporting', 'Presentation', 'Strategy']
+        },
+        {
+          id: 'customer-trend-analysis',
+          title: 'Customer Trend Analysis',
+          category: 'Presentation',
+          summary: 'Analyze customer buying patterns, returns analysis, and customer data to identify trends and improve business strategies.',
+          description: 'Analyze customer buying patterns, returns analysis, and customer data to identify trends and improve business strategies.',
+          icon: 'bolt',
+          images: [],
+          url: '',
+          tags: ['Customer Analytics', 'Presentation', 'Insights']
+        },
+        {
+          id: 'inventory-management',
+          title: 'Inventory Management',
+          category: 'Power BI Dashboard',
+          summary: 'Inventory Management is a dashboard to track inventory levels, aging, and sku velocity, instock rates for each SKU, Category and types.',
+          description: 'Inventory Management is a Power BI dashboard to track inventory levels, aging, SKU velocity, and in-stock rates for each SKU, category, and type.',
+          icon: 'offline_bolt',
+          images: [],
+          url: '',
+          tags: ['Power BI', 'Inventory', 'SKU Analytics']
+        }
+      ];
+
+      var filtersEl = document.getElementById('project-filters');
+      var gridEl = document.getElementById('projects-grid');
+      var modalEl = document.getElementById('project-modal');
+      if (!filtersEl || !gridEl || !modalEl) return;
+
+      var modalCategoryEl = document.getElementById('project-modal-category');
+      var modalTitleEl = document.getElementById('project-modal-title');
+      var modalGalleryEl = document.getElementById('project-modal-gallery');
+      var modalMainImgEl = document.getElementById('project-modal-main-img');
+      var modalPrevBtn = document.getElementById('project-gallery-prev');
+      var modalNextBtn = document.getElementById('project-gallery-next');
+      var modalCounterEl = document.getElementById('project-gallery-counter');
+      var modalCaptionEl = document.getElementById('project-gallery-caption');
+      var modalThumbsEl = document.getElementById('project-gallery-thumbs');
+      var modalSummaryEl = document.getElementById('project-modal-summary');
+      var modalTagsEl = document.getElementById('project-modal-tags');
+      var modalDescEl = document.getElementById('project-modal-description');
+      var modalMetaEl = document.getElementById('project-modal-meta');
+      var modalVisitEl = document.getElementById('project-modal-visit');
+      var modalCloseBtn = document.getElementById('project-modal-close');
+      var modalCloseSecondaryBtn = document.getElementById('project-modal-close-btn');
+      var modalBodyEl = document.getElementById('project-modal-body');
+
+      var activeFilter = 'All';
+      var activeImages = [];
+      var activeImageIndex = 0;
+      var lastFocusedCard = null;
+
+      function normalizeImage(img, fallbackAlt) {
+        if (typeof img === 'string') {
+          return { src: img, alt: fallbackAlt || '' };
+        }
+        return { src: img.src, alt: img.alt || fallbackAlt || '' };
+      }
+
+      function renderFilters() {
+        filtersEl.innerHTML = '';
+        PROJECT_CATEGORIES.forEach(function(category) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-filter', category);
+          btn.setAttribute('role', 'tab');
+          var isActive = category === activeFilter;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) btn.classList.add('active');
+          btn.textContent = category;
+          btn.addEventListener('click', function() {
+            activeFilter = category;
+            filtersEl.querySelectorAll('button').forEach(function(b) {
+              var selected = b.getAttribute('data-filter') === activeFilter;
+              b.classList.toggle('active', selected);
+              b.setAttribute('aria-selected', selected ? 'true' : 'false');
+            });
+            applyFilter();
+          });
+          filtersEl.appendChild(btn);
+        });
+      }
+
+      function applyFilter() {
+        gridEl.querySelectorAll('.project-card').forEach(function(card) {
+          var cat = card.getAttribute('data-category');
+          var visible = activeFilter === 'All' || cat === activeFilter;
+          card.classList.toggle('hidden', !visible);
+        });
+      }
+
+      function renderCards() {
+        gridEl.innerHTML = '';
+        PROJECTS.forEach(function(project) {
+          var card = document.createElement('article');
+          card.className = 'project-card';
+          card.setAttribute('data-category', project.category);
+          card.setAttribute('data-project-id', project.id);
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', 'View project details for ' + project.title);
+
+          var imageWrap = document.createElement('div');
+          imageWrap.className = 'project-image';
+          var images = Array.isArray(project.images) ? project.images : [];
+          var logoSrc = project.logo || (images.length > 0 ? normalizeImage(images[0], project.title).src : '');
+
+          var badge = document.createElement('span');
+          badge.className = 'project-category-badge';
+          badge.textContent = project.category;
+
+          function showIconFallback() {
+            imageWrap.innerHTML = '';
+            imageWrap.classList.add('is-icon');
+            imageWrap.appendChild(document.createTextNode(project.icon || 'description'));
+            imageWrap.appendChild(badge);
+          }
+
+          if (logoSrc) {
+            var logoImg = document.createElement('img');
+            logoImg.src = logoSrc;
+            logoImg.alt = project.title;
+            logoImg.loading = 'lazy';
+            logoImg.addEventListener('error', showIconFallback);
+            imageWrap.appendChild(logoImg);
+            imageWrap.appendChild(badge);
+          } else {
+            showIconFallback();
+          }
+
+          var content = document.createElement('div');
+          content.className = 'project-content';
+
+          var title = document.createElement('h5');
+          title.textContent = project.title;
+
+          var summary = document.createElement('p');
+          summary.textContent = project.summary;
+
+          var footer = document.createElement('div');
+          footer.className = 'project-card-footer';
+
+          var cta = document.createElement('span');
+          cta.className = 'project-view-cta';
+          cta.innerHTML = 'View Project <span class="material-icons" aria-hidden="true">arrow_forward</span>';
+          footer.appendChild(cta);
+
+          if (project.url) {
+            var extHint = document.createElement('span');
+            extHint.className = 'material-icons project-card-external-hint';
+            extHint.setAttribute('aria-hidden', 'true');
+            extHint.textContent = 'open_in_new';
+            footer.appendChild(extHint);
+          }
+
+          content.appendChild(title);
+          content.appendChild(summary);
+          content.appendChild(footer);
+
+          card.appendChild(imageWrap);
+          card.appendChild(content);
+
+          function handleOpen() {
+            lastFocusedCard = card;
+            openModal(project);
+          }
+
+          card.addEventListener('click', handleOpen);
+          card.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleOpen();
             }
           });
+
+          gridEl.appendChild(card);
         });
+        applyFilter();
+      }
+
+      function updateGallerySlide(index) {
+        if (!activeImages.length) return;
+        activeImageIndex = (index + activeImages.length) % activeImages.length;
+        var current = activeImages[activeImageIndex];
+        modalMainImgEl.src = current.src;
+        modalMainImgEl.alt = current.alt;
+        modalCaptionEl.textContent = current.alt;
+        modalCounterEl.textContent = (activeImageIndex + 1) + ' / ' + activeImages.length;
+
+        var thumbs = modalThumbsEl.querySelectorAll('.project-gallery-thumb');
+        thumbs.forEach(function(thumb, i) {
+          var isCurrent = i === activeImageIndex;
+          thumb.classList.toggle('active', isCurrent);
+          thumb.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+          if (isCurrent && thumb.scrollIntoView) {
+            thumb.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+          }
+        });
+      }
+
+      function renderDescription(project) {
+        modalDescEl.innerHTML = '';
+        if (Array.isArray(project.description)) {
+          project.description.forEach(function(para) {
+            var p = document.createElement('p');
+            p.textContent = para;
+            modalDescEl.appendChild(p);
+          });
+        } else if (project.description) {
+          var p = document.createElement('p');
+          p.textContent = project.description;
+          modalDescEl.appendChild(p);
+        }
+
+        if (Array.isArray(project.features) && project.features.length > 0) {
+          var h4 = document.createElement('h4');
+          h4.textContent = 'Key features';
+          modalDescEl.appendChild(h4);
+          var ul = document.createElement('ul');
+          project.features.forEach(function(feat) {
+            var li = document.createElement('li');
+            if (typeof feat === 'string') {
+              li.textContent = feat;
+            } else {
+              var strong = document.createElement('strong');
+              strong.textContent = feat.label + ': ';
+              li.appendChild(strong);
+              li.appendChild(document.createTextNode(feat.text));
+            }
+            ul.appendChild(li);
+          });
+          modalDescEl.appendChild(ul);
+        }
+
+        if (project.closingNote) {
+          var closing = document.createElement('p');
+          closing.textContent = project.closingNote;
+          modalDescEl.appendChild(closing);
+        }
+      }
+
+      function openModal(project) {
+        modalCategoryEl.textContent = project.category || '';
+        modalTitleEl.textContent = project.title || '';
+        modalSummaryEl.textContent = project.summary || '';
+
+        // Gallery
+        activeImages = (Array.isArray(project.images) ? project.images : []).map(function(img) {
+          return normalizeImage(img, project.title);
+        });
+        activeImageIndex = 0;
+
+        if (activeImages.length > 0) {
+          modalGalleryEl.hidden = false;
+          var hasMultiple = activeImages.length > 1;
+          modalPrevBtn.hidden = !hasMultiple;
+          modalNextBtn.hidden = !hasMultiple;
+          modalCounterEl.hidden = !hasMultiple;
+          modalThumbsEl.hidden = !hasMultiple;
+          modalThumbsEl.innerHTML = '';
+
+          if (hasMultiple) {
+            activeImages.forEach(function(img, i) {
+              var thumbBtn = document.createElement('button');
+              thumbBtn.type = 'button';
+              thumbBtn.className = 'project-gallery-thumb';
+              thumbBtn.setAttribute('aria-label', 'View image ' + (i + 1) + ' of ' + activeImages.length);
+              var thumbImg = document.createElement('img');
+              thumbImg.src = img.src;
+              thumbImg.alt = '';
+              thumbImg.loading = 'lazy';
+              thumbBtn.appendChild(thumbImg);
+              thumbBtn.addEventListener('click', function() {
+                updateGallerySlide(i);
+              });
+              modalThumbsEl.appendChild(thumbBtn);
+            });
+          }
+
+          updateGallerySlide(0);
+        } else {
+          modalGalleryEl.hidden = true;
+          modalMainImgEl.src = '';
+          modalMainImgEl.alt = '';
+          modalThumbsEl.innerHTML = '';
+        }
+
+        // Tags
+        var tags = Array.isArray(project.tags) ? project.tags.filter(Boolean) : [];
+        modalTagsEl.innerHTML = '';
+        if (tags.length > 0) {
+          modalTagsEl.hidden = false;
+          tags.forEach(function(tag) {
+            var span = document.createElement('span');
+            span.className = 'project-modal-tag';
+            span.textContent = tag;
+            modalTagsEl.appendChild(span);
+          });
+        } else {
+          modalTagsEl.hidden = true;
+        }
+
+        // Full description
+        renderDescription(project);
+
+        // Optional Visit Project URL + Tags row (appears below gallery)
+        var hasUrl = Boolean(project.url);
+        if (hasUrl) {
+          modalVisitEl.href = project.url;
+          modalVisitEl.hidden = false;
+        } else {
+          modalVisitEl.href = '#';
+          modalVisitEl.hidden = true;
+        }
+        if (modalMetaEl) {
+          modalMetaEl.hidden = !hasUrl && tags.length === 0;
+        }
+
+        if (modalBodyEl) modalBodyEl.scrollTop = 0;
+        modalEl.classList.add('open');
+        modalEl.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        if (modalCloseBtn) modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        if (!modalEl.classList.contains('open')) return;
+        modalEl.classList.remove('open');
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (lastFocusedCard && typeof lastFocusedCard.focus === 'function') {
+          lastFocusedCard.focus();
+        }
+      }
+
+      if (modalPrevBtn) {
+        modalPrevBtn.addEventListener('click', function() {
+          updateGallerySlide(activeImageIndex - 1);
+        });
+      }
+      if (modalNextBtn) {
+        modalNextBtn.addEventListener('click', function() {
+          updateGallerySlide(activeImageIndex + 1);
+        });
+      }
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (modalCloseSecondaryBtn) modalCloseSecondaryBtn.addEventListener('click', closeModal);
+      modalEl.addEventListener('click', function(e) {
+        if (e.target === modalEl) closeModal();
       });
+      document.addEventListener('keydown', function(e) {
+        if (!modalEl.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+          closeModal();
+        } else if (e.key === 'ArrowLeft' && activeImages.length > 1) {
+          updateGallerySlide(activeImageIndex - 1);
+        } else if (e.key === 'ArrowRight' && activeImages.length > 1) {
+          updateGallerySlide(activeImageIndex + 1);
+        }
+      });
+
+      renderFilters();
+      renderCards();
     })();
 
     // Tools carousel: load from Tools/manifest.json or Tools/tools-data.js (run docs/Tools/generate_manifest.py when adding images)
