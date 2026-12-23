@@ -2620,13 +2620,59 @@
           id: 'project-trackers',
           title: 'Project Trackers',
           category: 'Portal Developed',
+          logo: 'project_hub.png',
           summary: 'Track, Manage or Review company projects/tasks, monitor progress, brand/company wise project tracking, and team task management, subscription and credential tracking in one comprehensive platform.',
-          description: 'Track, manage, or review company projects and tasks, monitor progress, handle brand- and company-wise project tracking, team task management, and subscription and credential tracking in one comprehensive platform.',
+          description: [
+            'Project Tracker (Project Hub) is a collaborative project and task management platform designed to help teams organize work, track progress, and improve productivity across projects — acting as a smart digital workspace where teams plan work and keep deliverables moving on time.',
+            'Organizations can create projects, assign tasks with priorities, due dates, and recurring schedules, and monitor completion in real time. Each user sees only the tasks and projects relevant to their team or responsibilities, ensuring focused, streamlined workflows.',
+            'Built with modern architecture where the frontend interface communicates with backend APIs to securely manage and store project data while supporting scalable cross-team collaboration.'
+          ],
+          features: [
+            { label: 'Dashboard & Analytics', text: 'Real-time overview of total, completed, in-progress, overdue, and recurring tasks; toggle across My Tasks, Department Tasks, and All Departments; plus breakdown charts by status and project.' },
+            { label: 'My Tasks & Team Tasks', text: 'Manage personal, team, under-review, and cross-department tasks with priorities, due dates, recurring schedules, status filters, comments, and quick completion actions.' },
+            { label: 'Projects Overview', text: 'Track active projects, collaborating members, and tasks-by-project distribution charts across brands and departments with search, sort, and view toggles.' },
+            { label: 'Team Management & Communication', text: 'Monitor team workload, role and department assignments, per-member task/project counts, credential and subscription access toggles, member invites, email composition, and activity logging.' },
+            { label: 'RequestHub', text: 'Track sent and received cross-team requests with search, status visibility, and quick request creation.' },
+            { label: 'Credential Manager', text: 'Store and share team login credentials securely with company, geography, and platform filters, private/public visibility toggles, authenticator references, and export support.' },
+            { label: 'My Subscriptions', text: 'Track active, cancelled, expired, and paused subscriptions with top subscriptions summary, monthly cost breakdown by currency, renewal dates, and export options.' },
+            { label: 'Manage Auto Send Mail', text: 'Configure department-wise automated email schedules by days of the week and send time, including optional delivery when no tasks are pending.' }
+          ],
           images: [
-            { src: 'project_hub.png', alt: 'Project Trackers portal graphic' }
+            {
+              src: 'assets/images/project-tracker/01-dashboard.png',
+              alt: 'Project Hub Dashboard showing total, completed, in-progress, overdue, and recurring tasks alongside status and tasks-by-project breakdowns'
+            },
+            {
+              src: 'assets/images/project-tracker/02-my-tasks.png',
+              alt: 'Tasks board displaying My Tasks, Team Tasks, Under Review, and Other Department tabs with priority badges, recurring tags, comments, and Mark Complete actions'
+            },
+            {
+              src: 'assets/images/project-tracker/03-projects-overview.png',
+              alt: 'Projects overview featuring active project counts, collaborating members, Tasks by Project bar chart, and searchable brand/department project cards'
+            },
+            {
+              src: 'assets/images/project-tracker/04-team-management.png',
+              alt: 'Team Management view showing employee workload, roles, task and project counts, credential/subscription access toggles, invites, and Send Email tab'
+            },
+            {
+              src: 'assets/images/project-tracker/05-request-hub.png',
+              alt: 'RequestHub screen for tracking sent and received team requests with search and Add New Request button'
+            },
+            {
+              src: 'assets/images/project-tracker/06-credential-manager.png',
+              alt: 'Credential Manager listing shared and personal credentials with company, geography, platform filters, privacy toggles, and export options'
+            },
+            {
+              src: 'assets/images/project-tracker/07-subscriptions.png',
+              alt: 'My Subscriptions dashboard tracking total subscriptions, monthly cost breakdown by currency, status pie chart, and renewal dates'
+            },
+            {
+              src: 'assets/images/project-tracker/08-auto-send-mail.png',
+              alt: 'Manage Auto Send Mail configuration panel for scheduling department-wise automated task summary emails by weekday and time'
+            }
           ],
           url: '',
-          tags: ['Project Management', 'Task Tracking', 'Portal']
+          tags: ['Project Management', 'Task Tracking', 'Portal', 'Team Collaboration', 'Credential Manager', 'Subscriptions', 'Automation']
         },
         {
           id: 'hrms-employee-portal',
